@@ -1,0 +1,4 @@
+Incidents = COUNTROWS(facts)
+Severe = COALESCE(CALCULATE([Incidents], KEEPFILTERS(facts[severity] <> "Minor")),0)
+Severe share = DIVIDE([Severe], [Incidents])
+Fatal incidents = COALESCE(CALCULATE([Incidents], KEEPFILTERS(facts[severity] = "Fatal")),0)

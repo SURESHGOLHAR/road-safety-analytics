@@ -1,0 +1,13 @@
+area,lat,lon,severity,incidents
+Mumbai,19.08,72.88,Fatal,81
+Mumbai,19.08,72.88,Minor,991
+Mumbai,19.08,72.88,Serious,174
+Nagpur,21.15,79.09,Fatal,83
+Nagpur,21.15,79.09,Minor,974
+Nagpur,21.15,79.09,Serious,167
+Nashik,20.0,73.78,Fatal,77
+Nashik,20.0,73.78,Minor,1040
+Nashik,20.0,73.78,Serious,160
+Pune,18.52,73.86,Fatal,73
+Pune,18.52,73.86,Minor,1017
+Pune,18.52,73.86,Serious,163

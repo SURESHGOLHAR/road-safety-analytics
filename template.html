@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Road accident & safety analytics</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f6;color:#152d40;font:16px system-ui;margin:0}header{background:#102c40;color:white;padding:35px 6% 28px}small{letter-spacing:2px;color:#70debc}h1{font-size:clamp(25px,4vw,42px);margin:12px 0}main{max-width:1300px;margin:auto;padding:24px 5%}select,button,article,section{background:white;color:inherit;border:1px solid #dbe4ea;border-radius:12px;padding:14px}select,button{margin:4px;font-size:15px}button{background:#14695d;color:white;cursor:pointer}div.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:16px 0}strong{display:block;font-size:26px;margin-top:8px}section{margin:14px 0;overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px;border-bottom:1px solid #ebeff0;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#456175}h3{margin:4px 10px 12px}svg{width:100%;max-width:640px;background:#eef7f6}label{display:inline-block;font-size:14px;margin-right:9px}
+</style><header><small>ANALYTICS &nbsp; / &nbsp; 2025 &nbsp; • &nbsp; SYNTHETIC DATA</small><h1>Road accident & safety analytics</h1>When and where do simulated severe incidents cluster?</header><main><form></form><div id="report"></div></main>
+<script>
+const data=/*DATA*/[],fields=['area', 'month', 'weather', 'road', 'period'],groups=['weather', 'road', 'period', 'severity'],metrics=[['Incidents',a=>a.length],['Severe',a=>a.filter(r=>r.severity!='Minor').length],['Severe %',a=>100*a.filter(r=>r.severity!='Minor').length/a.length],['Fatal',a=>a.filter(r=>r.severity=='Fatal').length]];
+const form=document.querySelector('form'),report=document.querySelector('#report');
+const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0),fmt=v=>Number.isFinite(v)?v.toLocaleString('en-IN',{maximumFractionDigits:2}):'—';
+form.innerHTML=fields.map(k=>'<label>'+k+' <select name="'+k+'"><option value="">All</option>'+[...new Set(data.map(r=>r[k]))].sort().map(v=>'<option>'+v+'</option>').join('')+'</select></label>').join('')+'<button type="reset">Reset</button>';
+function table(a,k){
+ let rows=[...new Set(a.map(r=>r[k]))].sort().map(v=>[v,a.filter(r=>r[k]===v)]);
+ let max=Math.max(...rows.map(x=>x[1].length));
+ return '<section><h3>By '+k+'</h3><table><tr><th>Group</th><th>Records</th>'+metrics.map(m=>'<th>'+m[0]+'</th>').join('')+'</tr>'+rows.map(([v,b])=>'<tr><td>'+v+'</td><td style="background:linear-gradient(90deg,#b9eddf '+100*b.length/max+'%,transparent 0)">'+fmt(b.length)+'</td>'+metrics.map(m=>'<td>'+fmt(m[1](b))+'</td>').join('')+'</tr>').join('')+'</table></section>'
+}
+function render(){
+ const a=data.filter(r=>fields.every(k=>!form.elements[k].value||form.elements[k].value===String(r[k])));
+ if(!a.length){report.innerHTML='<p>No matching records. Reset filters to continue.</p>';return}
+ let extra='';
+ 
+extra='<section><h3>City centres · incident count</h3><svg viewBox="0 0 620 285" aria-label="City locations plotted by longitude and latitude">'+[...new Set(a.map(r=>r.area))].map(city=>{
+ let b=a.filter(r=>r.area==city),x=40+(b[0].lon-72.8)*72,y=245-(b[0].lat-18.5)*78;
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+Math.sqrt(b.length)*.58+'" fill="#148674"/><text x="'+(x+25)+'" y="'+(y+5)+'" font-size="13">'+city+' '+b.length+'</text>'
+}).join('')+'</svg><p>North up · approximate coordinates · simulated records</p></section>'
+
+ report.innerHTML='<p>'+fmt(a.length)+' matching records</p><div class="cards">'+metrics.map(([name,f])=>'<article>'+name+'<strong>'+fmt(f(a))+'</strong></article>').join('')+'</div>'+extra+[...groups,'month'].map(k=>table(a,k)).join('')
+}
+form.onchange=render;form.onreset=()=>setTimeout(render);render()
+</script></html>
